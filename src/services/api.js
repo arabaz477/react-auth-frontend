@@ -46,12 +46,9 @@ API.interceptors.response.use(
                 const newAccessToken = response.data.access;
 
                 localStorage.setItem("access", newAccessToken);
-
                 originalRequest.headers.Authorization =
                     `Bearer ${newAccessToken}`;
-
                 return API(originalRequest);
-
             } catch (refreshError) {
                 localStorage.removeItem("access");
                 localStorage.removeItem("refresh");
@@ -61,9 +58,8 @@ API.interceptors.response.use(
                 return Promise.reject(refreshError);
             }
         }
-
         return Promise.reject(error);
     }
 );
-
 export default API;
+
